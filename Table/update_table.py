@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 
+=======
+```python
+>>>>>>> Stashed changes
 import os
 import pandas as pd
 import sqlite3
@@ -7,7 +11,11 @@ import sqlite3
 # ARQUIVO EXCEL DO SENIOR
 # ============================================================
 
+<<<<<<< Updated upstream
 nome_tabela = r"c:\vinícius senior\SRV-APLArquivos$Pompeiateste.xlsx"
+=======
+nome_tabela = r"C:\vinícius senior\RELATORIO_ATUAL.xlsx"
+>>>>>>> Stashed changes
 
 
 # ============================================================
@@ -536,3 +544,8 @@ with sqlite3.connect(caminho_db) as conn:
 print("=" * 70)
 print("🎉 ATUALIZAÇÃO CONCLUÍDA!")
 print("=" * 70)
+<<<<<<< Updated upstream
+=======
+```
+
+>>>>>>> Stashed changes

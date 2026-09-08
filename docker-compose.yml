@@ -6,7 +6,7 @@ services:
     ports:
       - "8503:8503"
     volumes:
-      - ./Banco_Dados:/app/Banco_Dados
+      - ./Banco Dados:/app/Banco Dados
     restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1

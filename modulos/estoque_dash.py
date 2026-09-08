@@ -502,7 +502,7 @@ def render_estoque():
     # Renderiza indicadores de rede na barra lateral (Sidebar)
     renderizar_status_conexoes(status_movidesk, status_asana)
 
-    # =====================================================
+# =====================================================
     # SEÇÃO 1: TODOS OS KPIs NO TOPO
     # =====================================================
     st.markdown("---")
@@ -510,42 +510,38 @@ def render_estoque():
     # KPIs do Asana
     st.markdown("### 🎯 Solicitações de Equipamento - Asana")
 
-    if not df_asana.empty:
-        col1, col2, col3 = st.columns(3)
-        
-        with col1:
-            novas_solicitacoes = len(df_asana[df_asana["Tipo"] == "🆕 Novo"])
-            st.markdown(f"""
-                <div class="metric-box metric-solicitacao">
-                    <div class="metric-label">📦 NOVAS SOLICITAÇÕES</div>
-                    <div class="metric-value">{novas_solicitacoes}</div>
-                    <div class="metric-sub">Aguardando separador</div>
-                </div>
-            """, unsafe_allow_html=True)
-        
-        with col2:
-            em_andamento = len(df_asana[df_asana["Status"] == "Em Andamento"])
-            st.markdown(f"""
-                <div class="metric-box metric-emandamento">
-                    <div class="metric-label">⚙️ EM ANDAMENTO</div>
-                    <div class="metric-value">{em_andamento}</div>
-                    <div class="metric-sub">Tarefas em execução</div>
-                </div>
-            """, unsafe_allow_html=True)
-        
-        with col3:
-            concluidos = len(df_asana[df_asana["Status"] == "Concluído"])
-            st.markdown(f"""
-                <div class="metric-box metric-concluido">
-                    <div class="metric-label">✅ CONCLUÍDOS</div>
-                    <div class="metric-value">{concluidos}</div>
-                    <div class="metric-sub">Total entregue</div>
-                </div>
-            """, unsafe_allow_html=True)
-    else:
-        st.markdown("""
-            <div class="info-normal">
-                📭 Nenhuma solicitação de equipamento encontrada no Asana
+    # Criamos as colunas independente de ter dados ou não para manter o layout fixo
+    col1, col2, col3 = st.columns(3)
+    
+    # Cálculos seguros: se o DataFrame estiver vazio, o retorno será 0 automaticamente
+    novas_solicitacoes = len(df_asana[df_asana["Tipo"] == "🆕 Novo"]) if not df_asana.empty else 0
+    em_andamento = len(df_asana[df_asana["Status"] == "Em Andamento"]) if not df_asana.empty else 0
+    concluidos = len(df_asana[df_asana["Status"] == "Concluído"]) if not df_asana.empty else 0
+
+    with col1:
+        st.markdown(f"""
+            <div class="metric-box metric-solicitacao">
+                <div class="metric-label">📦 NOVAS SOLICITAÇÕES</div>
+                <div class="metric-value">{novas_solicitacoes}</div>
+                <div class="metric-sub">Aguardando separador</div>
+            </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown(f"""
+            <div class="metric-box metric-emandamento">
+                <div class="metric-label">⚙️ EM ANDAMENTO</div>
+                <div class="metric-value">{em_andamento}</div>
+                <div class="metric-sub">Tarefas em execução</div>
+            </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown(f"""
+            <div class="metric-box metric-concluido">
+                <div class="metric-label">✅ CONCLUÍDOS</div>
+                <div class="metric-value">{concluidos}</div>
+                <div class="metric-sub">Total entregue</div>
             </div>
         """, unsafe_allow_html=True)
 

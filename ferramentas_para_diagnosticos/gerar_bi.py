@@ -1,3 +1,4 @@
+
 import sqlite3
 from pathlib import Path
 import pandas as pd
@@ -31,9 +32,9 @@ PG_HOST = "192.168.201.140"
 PG_PORT = 5432
 
 PG_USER = "postgres"
-PG_PASSWORD = "COLOQUE_SUA_SENHA_AQUI"
+PG_PASSWORD = "admin"
 
-PG_DATABASE = "controle_ativos_ti"
+PG_DATABASE = "controle_bi"
 
 
 # ============================================================
@@ -69,6 +70,12 @@ def mostrar_info(nome, df):
     )
 
 
+
+# ============================================================
+# REGRAS DE NEGÓCIO - ATIVOS DE TI
+# ============================================================
+
+ESPECIES_TI = [34, 37, 310]
 # ============================================================
 # CARREGAR PATRIMÔNIO
 # ============================================================
@@ -278,7 +285,64 @@ def padronizar_patrimonio(df):
         )
 
     return df
+# ============================================================
+# FILTRAR PATRIMÔNIO DE TI
+# ============================================================
 
+def filtrar_patrimonio_ti(df):
+    df = df.copy()
+
+    if "ESPECIE" not in df.columns:
+        raise ValueError(
+            "❌ A coluna 'ESPECIE' não existe no cadastro_patrimonio."
+        )
+
+    print()
+    print("=" * 70)
+    print("🖥️ FILTRANDO ATIVOS DE TI")
+    print("=" * 70)
+
+    antes = len(df)
+
+    # Garantir que ESPECIE seja numérica
+    df["ESPECIE"] = pd.to_numeric(
+        df["ESPECIE"],
+        errors="coerce"
+    )
+
+    df = df[
+        df["ESPECIE"].isin(ESPECIES_TI)
+    ].copy()
+
+    depois = len(df)
+
+    print(
+        f"   Patrimônios antes: {antes:,}"
+    )
+
+    print(
+        f"   Espécies TI: {ESPECIES_TI}"
+    )
+
+    print(
+        f"   Patrimônios TI: {depois:,}"
+    )
+
+    print(
+        f"   Excluídos do BI: {antes - depois:,}"
+    )
+
+    print()
+    print("   Distribuição por espécie:")
+
+    print(
+        df["ESPECIE"]
+        .value_counts()
+        .sort_index()
+        .to_string()
+    )
+
+    return df
 
 # ============================================================
 # PADRONIZAR BAIXADOS
@@ -929,11 +993,11 @@ def criar_estrutura_postgres():
         """
         CREATE TABLE IF NOT EXISTS dim_equipamento (
 
-            Plaqueta TEXT PRIMARY KEY,
+            "Plaqueta"  TEXT PRIMARY KEY,
 
             "Desc. Bem" TEXT,
 
-            Filial TEXT,
+           "Filial"  TEXT,
 
             "Cód. Local" TEXT,
 
@@ -941,15 +1005,15 @@ def criar_estrutura_postgres():
 
             "Cód. Portador" TEXT,
 
-            Portador TEXT,
+            "Portador" TEXT,
 
             "Data últ. Loc" TEXT,
 
             "Cód. Fornecedor" TEXT,
 
-            Fornecedor TEXT,
+            "Fornecedor"  TEXT,
 
-            Documento TEXT,
+            "Documento" TEXT,
 
             "Data aquisição" TEXT,
 
@@ -961,11 +1025,11 @@ def criar_estrutura_postgres():
 
             "Filial aquisição" TEXT,
 
-            Plaqueta_Normalizada TEXT,
+            "Plaqueta_Normalizada" TEXT,
 
-            Tipo_Ativo TEXT,
+            "Tipo_Ativo"  TEXT,
 
-            Status_Atual TEXT
+            "Status_Atual" TEXT
 
         )
         """
@@ -979,39 +1043,39 @@ def criar_estrutura_postgres():
         """
         CREATE TABLE IF NOT EXISTS fato_movimentacao (
 
-            ID_MOVIMENTACAO TEXT PRIMARY KEY,
+            "ID_MOVIMENTACAO" TEXT PRIMARY KEY,
 
-            Plaqueta_Normalizada TEXT,
+            "Plaqueta_Normalizada" TEXT,
 
-            Tipo_Movimentacao TEXT,
+            "Tipo_Movimentacao" TEXT,
 
-            Data TIMESTAMP,
+            "Data" TIMESTAMP,
 
-            Descricao TEXT,
+            "Descricao" TEXT,
 
-            Quantidade INTEGER,
+            "Quantidade" INTEGER,
 
-            Motivo TEXT,
+            "Motivo" TEXT,
 
-            Status_Equipamento TEXT,
+            "Status_Equipamento" TEXT,
 
-            Tipo_Destino TEXT,
+            "Tipo_Destino" TEXT,
 
-            Destinatario TEXT,
+            "Destinatario" TEXT,
 
-            Usuario_Setor TEXT,
+            "Usuario_Setor" TEXT,
 
-            Chamado TEXT,
+            "Chamado" TEXT,
 
-            Tecnico TEXT,
+            "Tecnico" TEXT,
 
-            NotaFiscal TEXT,
+            "NotaFiscal" TEXT,
 
-            Baixa_Senior INTEGER,
+            "Baixa_Senior" INTEGER,
 
-            Observacao TEXT,
+            "Observacao" TEXT,
 
-            Tipo_Ativo TEXT
+            "Tipo_Ativo" TEXT
 
         )
         """
@@ -1124,113 +1188,116 @@ def sincronizar_dim_data(df):
 
 def sincronizar_dim_equipamento(df):
 
-    if df.empty:
-
-        return
-
     conn = conectar_postgres()
     cursor = conn.cursor()
 
-    colunas = [
+    try:
 
-        "Plaqueta",
-        "Desc. Bem",
-        "Filial",
-        "Cód. Local",
-        "Desc. Local",
-        "Cód. Portador",
-        "Portador",
-        "Data últ. Loc",
-        "Cód. Fornecedor",
-        "Fornecedor",
-        "Documento",
-        "Data aquisição",
-        "Valor Aquisição",
-        "Cód. Bem",
-        "Série Fabricação",
-        "Filial aquisição",
-        "Plaqueta_Normalizada",
-        "Tipo_Ativo",
-        "Status_Atual"
+        colunas = [
+            "Plaqueta",
+            "Desc. Bem",
+            "Filial",
+            "Cód. Local",
+            "Desc. Local",
+            "Cód. Portador",
+            "Portador",
+            "Data últ. Loc",
+            "Cód. Fornecedor",
+            "Fornecedor",
+            "Documento",
+            "Data aquisição",
+            "Valor Aquisição",
+            "Cód. Bem",
+            "Série Fabricação",
+            "Filial aquisição",
+            "Plaqueta_Normalizada",
+            "Tipo_Ativo",
+            "Status_Atual"
+        ]
 
-    ]
+        # ----------------------------------------------------
+        # PREPARAR REGISTROS
+        # ----------------------------------------------------
 
-    registros = []
+        registros = []
 
-    for _, row in df.iterrows():
+        for _, row in df.iterrows():
 
-        plaqueta = row.get(
-            "Plaqueta_Normalizada"
-        )
-
-        if not plaqueta:
-
-            continue
-
-        valores = []
-
-        for coluna in colunas:
-
-            valor = row.get(
-                coluna
+            plaqueta = row.get(
+                "Plaqueta_Normalizada"
             )
 
-            if pd.isna(valor):
+            if not plaqueta:
+                continue
 
-                valor = None
+            valores = []
 
-            valores.append(valor)
+            for coluna in colunas:
 
-        registros.append(
-            tuple(valores)
+                valor = row.get(coluna)
+
+                if pd.isna(valor):
+                    valor = None
+
+                valores.append(valor)
+
+            registros.append(
+                tuple(valores)
+            )
+
+        # ----------------------------------------------------
+        # LIMPAR DIMENSÃO ATUAL
+        # ----------------------------------------------------
+
+        print()
+        print("🧹 LIMPANDO DIM_EQUIPAMENTO...")
+
+        cursor.execute(
+            "TRUNCATE TABLE dim_equipamento"
         )
 
-    placeholders = ",".join(
-        ["%s"] * len(colunas)
-    )
-
-    atualizacoes = ",".join(
-
-        f'"{col}" = EXCLUDED."{col}"'
-
-        for col in colunas
-        if col != "Plaqueta"
-
-    )
-
-    sql = f"""
-
-        INSERT INTO dim_equipamento (
-
-            {",".join(f'"{c}"' for c in colunas)}
-
+        print(
+            "   ✅ Dimensão antiga removida"
         )
 
-        VALUES ({placeholders})
+        # ----------------------------------------------------
+        # INSERIR CONJUNTO ATUAL
+        # ----------------------------------------------------
 
-        ON CONFLICT (Plaqueta)
+        if registros:
 
-        DO UPDATE SET
+            placeholders = ",".join(
+                ["%s"] * len(colunas)
+            )
 
-            {atualizacoes}
+            sql = f"""
+                INSERT INTO dim_equipamento (
+                    {",".join(f'"{c}"' for c in colunas)}
+                )
+                VALUES ({placeholders})
+            """
 
-    """
+            cursor.executemany(
+                sql,
+                registros
+            )
 
-    cursor.executemany(
-        sql,
-        registros
-    )
+        conn.commit()
 
-    conn.commit()
+        print(
+            f"   ✅ dim_equipamento: "
+            f"{len(registros):,}"
+        )
 
-    cursor.close()
-    conn.close()
+    except Exception:
 
-    print(
-        f"   ✅ dim_equipamento: {len(registros):,}"
-    )
+        conn.rollback()
+        raise
 
+    finally:
 
+        cursor.close()
+        conn.close()
 # ============================================================
 # SINCRONIZAR FATO MOVIMENTAÇÃO
 # ============================================================
@@ -1298,7 +1365,7 @@ def sincronizar_movimentacoes(df):
 
         VALUES ({placeholders})
 
-        ON CONFLICT (ID_MOVIMENTACAO)
+        ON CONFLICT ("ID_MOVIMENTACAO")
 
         DO UPDATE SET
 
@@ -1423,6 +1490,11 @@ def main():
         )
     )
 
+    df_patrimonio = (
+        filtrar_patrimonio_ti(
+            df_patrimonio
+        )
+    )
     df_baixados = (
         padronizar_baixados(
             df_baixados
