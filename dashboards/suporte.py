@@ -6,9 +6,10 @@ from datetime import datetime
 import base64
 from pathlib import Path
 from streamlit_autorefresh import st_autorefresh
+from dotenv import load_dotenv
 
-
-TOKEN = "b9991fdc-6754-4153-ac49-4c0116c1b4d1"
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+TOKEN = os.getenv("MOVIDESK_TOKEN")
 ALERTA_INTERVALO_SEGUNDOS = int(os.getenv("ALERTA_INTERVALO_SEGUNDOS", "60"))
 URL = "https://api.movidesk.com/public/v1/tickets"
 FILTER_QUERY = "(ownerTeam eq 'Suporte Técnico')"
@@ -29,7 +30,7 @@ def render_sup():
     <style>
     /* Remove o escurecimento durante o reload */
     html, body {
-        background-color: #0f172a !important;
+        background-color: #00080D !important;
         margin: 0;
         padding: 0;
     }
@@ -50,7 +51,7 @@ def render_sup():
         transition: none !important;
     }
     .stApp {
-        background-color: #0f172a !important;
+        background-color: #00080D !important;
         opacity: 1 !important;
     }
 
@@ -67,20 +68,65 @@ def render_sup():
         color: white;
         font-weight: bold;
     }
+    /* VS — KPIs mais vivos, com brilho controlado e sem efeito neon */
+    .metric-box {
+        border: 1px solid rgba(255,255,255,.16) !important;
+        box-shadow: 0 10px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
     .metric-box.metric-novo {
-        background: linear-gradient(315deg, #3b82f6 0%, #2563eb 74%) !important;
+        background: linear-gradient(145deg, #20516A 0%, #123342 100%) !important;
+        border-color: #397D9B !important;
+        box-shadow: 0 8px 24px rgba(36,128,166,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
     .metric-box.metric-atendimento {
-        background: linear-gradient(315deg, #b06500 0%, #5A321A 74%) !important;
+        background: linear-gradient(145deg, #205B49 0%, #12382D 100%) !important;
+        border-color: #3D8A70 !important;
+        box-shadow: 0 8px 24px rgba(42,150,112,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
     .metric-box.metric-resolvidos {
-        background: linear-gradient(315deg, #10b981 0%, #059669 74%) !important;
+        background: linear-gradient(145deg, #51416D 0%, #2B2440 100%) !important;
+        border-color: #77609D !important;
+        box-shadow: 0 8px 24px rgba(126,91,174,.17), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
     .metric-box.metric-fechado {
-        background: linear-gradient(315deg, rgb(28.2%,30.1%,31.3%)) !important;
+        background: linear-gradient(145deg, #3D514B 0%, #222F2B 100%) !important;
+        border-color: #607C70 !important;
+        box-shadow: 0 8px 24px rgba(95,139,119,.14), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
     .metric-box.metric-aguardando {
-        background: linear-gradient(315deg, #f59e0b 0%, #d97706 74%) !important;
+        background: linear-gradient(145deg, #665126 0%, #382B17 100%) !important;
+        border-color: #9B7A3A !important;
+        box-shadow: 0 8px 24px rgba(190,145,52,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .metric-box.metric-aberto {
+        background: linear-gradient(145deg, #20516A 0%, #123342 100%) !important;
+        border-color: #397D9B !important;
+        box-shadow: 0 8px 24px rgba(36,128,166,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .metric-box.metric-emandamento {
+        background: linear-gradient(145deg, #51416D 0%, #2B2440 100%) !important;
+        border-color: #77609D !important;
+        box-shadow: 0 8px 24px rgba(126,91,174,.17), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .metric-box.metric-concluido {
+        background: linear-gradient(145deg, #205B49 0%, #12382D 100%) !important;
+        border-color: #3D8A70 !important;
+        box-shadow: 0 8px 24px rgba(42,150,112,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .metric-box.metric-tempo-verde {
+        background: linear-gradient(145deg, #205B49 0%, #12382D 100%) !important;
+        border-color: #3D8A70 !important;
+        box-shadow: 0 8px 24px rgba(42,150,112,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .metric-box.metric-tempo-amarelo {
+        background: linear-gradient(145deg, #665126 0%, #382B17 100%) !important;
+        border-color: #9B7A3A !important;
+        box-shadow: 0 8px 24px rgba(190,145,52,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .metric-box.metric-tempo-vermelho {
+        background: linear-gradient(145deg, #66333E 0%, #351E25 100%) !important;
+        border-color: #985260 !important;
+        box-shadow: 0 8px 24px rgba(185,67,87,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
     .metric-value {
         font-size: 90px;
@@ -95,12 +141,12 @@ def render_sup():
         color: white;
     }
     .alert-box {
-        background: linear-gradient(315deg, #ef4444 0%, #dc2626 74%) !important;
+        background: linear-gradient(315deg, #F62B33 0%, #C91F2A 74%) !important;
         color: white !important;
         padding: 25px !important;
         border-radius: 12px !important;
         margin: 20px 0 !important;
-        border: 3px solid #991b1b !important;
+        border: 3px solid #C91F2A !important;
         box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5) !important;
         text-align: center !important;
         animation: alert-pulse 2s infinite !important;
@@ -113,23 +159,23 @@ def render_sup():
         100% { transform: scale(1); box-shadow: 0 8px 25px rgba(239,68,68,0.5); }
     }
     .stDataFrame {
-        background-color: #1e293b !important;
-        border: 1px solid #374151 !important;
+        background-color: #06151C !important;
+        border: 1px solid #22343C !important;
         border-radius: 10px !important;
     }
     .stDataFrame thead th {
-        background-color: #1e3a8a !important;
+        background-color: #8F1820 !important;
         color: white !important;
         font-weight: bold !important;
-        border-bottom: 2px solid #3b82f6 !important;
+        border-bottom: 2px solid #F62B33 !important;
     }
     .stDataFrame tbody td {
-        background-color: #1e293b !important;
+        background-color: #06151C !important;
         color: white !important;
-        border-bottom: 1px solid #374151 !important;
+        border-bottom: 1px solid #22343C !important;
     }
     .stDataFrame tr:hover td {
-        background-color: #2d3748 !important;
+        background-color: #18272E !important;
     }
     .footer {
         margin-top: 20px;
@@ -137,8 +183,8 @@ def render_sup():
         text-align: center;
         color: #9ca3af;
         font-size: 12px;
-        border-top: 1px solid #374151;
-        background-color: #1e293b;
+        border-top: 1px solid #22343C;
+        background-color: #06151C;
         border-radius: 8px;
     }
     div[data-testid="stMetricValue"], 

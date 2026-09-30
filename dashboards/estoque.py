@@ -7,10 +7,10 @@ from datetime import datetime
 from streamlit_autorefresh import st_autorefresh
 from dotenv import load_dotenv
 
-# 🔑 Carregar variáveis de ambiente
-load_dotenv()
-TOKEN = os.getenv("TOKEN")
-PROJECT_ID = os.getenv("PROJECT_ID")
+# Carrega as credenciais do .env localizado na raiz do projeto.
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
+TOKEN = os.getenv("ASANA_TOKEN")
+PROJECT_ID = os.getenv("ASANA_PROJECT_ID")
 
 # =====================================================
 # CONFIGURAÇÃO DE CAMINHOS PARA BACKUP LOCAL (FALLBACK)
@@ -111,14 +111,14 @@ def render_estoque():
     <style>
     /* FUNDO ESCURO */
     .stApp {
-        background-color: #0f172a;
+        background-color: #00080D;
         color: white;
     }
 
     /* TÍTULOS */
     h1 {
         font-size: 42px !important;
-        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        background: linear-gradient(135deg, #F62B33, #F62B33);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         margin-bottom: 20px !important;
@@ -153,57 +153,59 @@ def render_estoque():
         box-shadow: 0 8px 25px rgba(0,0,0,0.4);
     }
 
-    /* CORES DOS CARDS ASANA */
+    /* VS — KPIs mais vivos, com brilho controlado e sem neon */
     .metric-solicitacao {
-        background: linear-gradient(135deg, #8b5cf6, #7c3aed) !important;
-        border-bottom: 4px solid #c084fc;
+        background: linear-gradient(145deg, #20516A, #123342) !important;
+        border: 1px solid #397D9B !important;
+        box-shadow: 0 8px 24px rgba(36,128,166,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     .metric-emandamento {
-        background: linear-gradient(135deg, #f59e0b, #d97706) !important;
-        border-bottom: 4px solid #fbbf24;
+        background: linear-gradient(145deg, #51416D, #2B2440) !important;
+        border: 1px solid #77609D !important;
+        box-shadow: 0 8px 24px rgba(126,91,174,.17), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     .metric-concluido {
-        background: linear-gradient(135deg, #10b981, #047857) !important;
-        border-bottom: 4px solid #34d399;
+        background: linear-gradient(145deg, #205B49, #12382D) !important;
+        border: 1px solid #3D8A70 !important;
+        box-shadow: 0 8px 24px rgba(42,150,112,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     /* CORES DOS CARDS MOVIDESK */
     .metric-novo {
-        background: linear-gradient(135deg, #ef4444, #dc2626) !important;
-        border-bottom: 4px solid #fca5a5;
+        background: linear-gradient(145deg, #20516A, #123342) !important;
+        border: 1px solid #397D9B !important;
+        box-shadow: 0 8px 24px rgba(36,128,166,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     .metric-aberto {
-        background: linear-gradient(135deg, #22c55e, #16a34a) !important;
-        border-bottom: 4px solid #86efac;
+        background: linear-gradient(145deg, #205B49, #12382D) !important;
+        border: 1px solid #3D8A70 !important;
+        box-shadow: 0 8px 24px rgba(42,150,112,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     .metric-atendimento {
-        background: linear-gradient(135deg, #f59e0b, #d97706) !important;
-        border-bottom: 4px solid #fbbf24;
+        background: linear-gradient(145deg, #51416D, #2B2440) !important;
+        border: 1px solid #77609D !important;
+        box-shadow: 0 8px 24px rgba(126,91,174,.17), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     .metric-fechado {
-        background: linear-gradient(135deg, #6b7280, #4b5563) !important;
-        border-bottom: 4px solid #9ca3af;
+        background: linear-gradient(145deg, #3D514B, #222F2B) !important;
+        border: 1px solid #607C70 !important;
+        box-shadow: 0 8px 24px rgba(95,139,119,.14), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     /* CORES DOS CARDS DE TEMPO */
     .metric-tempo-verde {
-        background: linear-gradient(135deg, #10b981, #059669) !important;
-        border-bottom: 4px solid #34d399;
+        background: linear-gradient(145deg, #205B49, #12382D) !important;
+        border: 1px solid #3D8A70 !important;
+        box-shadow: 0 8px 24px rgba(42,150,112,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
-
     .metric-tempo-amarelo {
-        background: linear-gradient(135deg, #f59e0b, #d97706) !important;
-        border-bottom: 4px solid #fbbf24;
+        background: linear-gradient(145deg, #665126, #382B17) !important;
+        border: 1px solid #9B7A3A !important;
+        box-shadow: 0 8px 24px rgba(190,145,52,.16), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
 
     .metric-tempo-vermelho {
-        background: linear-gradient(135deg, #ef4444, #dc2626) !important;
-        border-bottom: 4px solid #fca5a5;
+        background: linear-gradient(145deg, #66333E, #351E25) !important;
+        border: 1px solid #985260 !important;
+        box-shadow: 0 8px 24px rgba(185,67,87,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
     }
 
     .metric-value {
@@ -230,14 +232,14 @@ def render_estoque():
 
     /* TABELAS */
     .stDataFrame {
-        background-color: #1e293b !important;
-        border: 1px solid #374151 !important;
+        background-color: #06151C !important;
+        border: 1px solid #22343C !important;
         border-radius: 12px !important;
         overflow: hidden !important;
     }
 
     .stDataFrame thead th {
-        background: linear-gradient(135deg, #1e3a8a, #1e40af) !important;
+        background: linear-gradient(135deg, #8F1820, #8F1820) !important;
         color: white !important;
         font-weight: bold !important;
         font-size: 13px !important;
@@ -245,10 +247,10 @@ def render_estoque():
     }
 
     .stDataFrame tbody td {
-        background-color: #1e293b !important;
-        color: #e2e8f0 !important;
+        background-color: #06151C !important;
+        color: #E7EAED !important;
         padding: 8px !important;
-        border-bottom: 1px solid #334155 !important;
+        border-bottom: 1px solid #18272E !important;
     }
 
     /* FOOTER */
@@ -256,17 +258,17 @@ def render_estoque():
         margin-top: 30px;
         padding: 15px;
         text-align: center;
-        color: #94a3b8;
+        color: #AAB7BE;
         font-size: 11px;
-        border-top: 1px solid #334155;
-        background: linear-gradient(135deg, #1e293b, #0f172a);
+        border-top: 1px solid #18272E;
+        background: linear-gradient(135deg, #06151C, #00080D);
         border-radius: 12px;
     }
 
     /* INFO BOX */
     .info-normal {
-        background: linear-gradient(135deg, #1e293b, #0f172a) !important;
-        color: #cbd5e1 !important;
+        background: linear-gradient(135deg, #06151C, #00080D) !important;
+        color: #D5D9DC !important;
         padding: 10px !important;
         border-radius: 8px !important;
         margin: 10px 0 !important;
@@ -310,7 +312,7 @@ def render_estoque():
     @st.cache_data(ttl=120)
     def carregar_dados_movidesk_resiliente():
         URL = "https://api.movidesk.com/public/v1/tickets"
-        TOKEN_MOVIDESK = "b9991fdc-6754-4153-ac49-4c0116c1b4d1"
+        TOKEN_MOVIDESK = os.getenv("MOVIDESK_TOKEN")
         FILTER_QUERY = "(ownerTeam eq 'Estoque TI')"
         SELECT_FIELDS = "id,status,baseStatus,subject,createdDate,clients,urgency,lastActionDate"
         EXPAND = "clients($expand=organization)"

@@ -1,0 +1,492 @@
+:root {
+  --vs-black: #00080D;
+  --vs-deep: #000E14;
+  --vs-surface: #06151C;
+  --vs-panel: #0A171E;
+  --vs-panel-2: #0D1D25;
+  --vs-red: #E83A42;
+  --vs-red-hover: #F04A52;
+  --vs-red-soft: #FF7379;
+  --vs-white: #FFFFFF;
+  --vs-text: #F2F4F5;
+  --vs-muted: #B9C3C8;
+  --vs-subtle: #87949B;
+  --vs-border: #203139;
+}
+.stApp {
+  background: radial-gradient(circle at 78% 0%, #0A171E 0%, var(--vs-deep) 38%, var(--vs-black) 100%) !important;
+  color: var(--vs-text) !important;
+}
+[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #00080D 0%, #020B10 55%, #061016 100%) !important;
+  border-right: 1px solid #142229 !important;
+}
+[data-testid="stSidebar"] * { color: var(--vs-text) !important; }
+[data-testid="stSidebar"] hr { border-color: var(--vs-border) !important; }
+[data-testid="stSidebar"] .stButton button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #DCE2E5 !important;
+  border-radius: 8px !important;
+  min-height: 42px !important;
+  text-align: left !important;
+  transition: all .15s ease !important;
+}
+[data-testid="stSidebar"] .stButton button:hover {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(255,255,255,.08) !important;
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+  background: rgba(232,58,66,.10) !important;
+  border-color: rgba(232,58,66,.20) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 3px 0 0 var(--vs-red) !important;
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"]:hover {
+  background: rgba(232,58,66,.14) !important;
+}
+.vs-brand { padding: 5px 2px 14px; }
+.vs-logo { font-size: 34px; font-weight: 900; letter-spacing: -2.5px; line-height: 1; color: #fff; }
+.vs-logo span { color: var(--vs-red); }
+.vs-product { margin-top: 8px; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--vs-muted) !important; }
+.vs-user { padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.035); border: 1px solid #142229; }
+.vs-user small { color: var(--vs-subtle) !important; letter-spacing: 1px; }
+.vs-user strong { display: block; margin-top: 3px; color: #fff !important; }
+.vs-kicker { color: var(--vs-red-soft) !important; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.vs-title { color: #fff !important; font-size: 34px; font-weight: 850; letter-spacing: -1.4px; margin-top: 4px; }
+.vs-subtitle { color: var(--vs-muted) !important; font-size: 14px; margin-top: 5px; }
+.vs-status { background: rgba(232,58,66,.08); color: var(--vs-red-soft) !important; border: 1px solid rgba(232,58,66,.25); border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 800; }
+div[data-testid="stMetric"] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0A1A22, #071219) !important;
+  border: 1px solid #263942 !important;
+  border-radius: 13px !important;
+  padding: 17px 18px 18px !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.20);
+}
+div[data-testid="stMetric"]::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: var(--vs-red);
+}
+div[data-testid="stMetricLabel"] { color: #B9C3C8 !important; font-weight: 650 !important; }
+div[data-testid="stMetricValue"] { color: #FFFFFF !important; font-weight: 850 !important; }
+div[data-testid="stMetricDelta"] { color: #B9C3C8 !important; }
+.stButton > button {
+  border-radius: 8px !important;
+  border: 1px solid #263942 !important;
+  background: #081820 !important;
+  color: #F1F3F5 !important;
+}
+.stButton > button:hover {
+  border-color: rgba(232,58,66,.55) !important;
+  color: #fff !important;
+  background: #0B1C24 !important;
+}
+.stButton > button[kind="primary"], button[kind="primary"] {
+  background: #C92F37 !important;
+  border-color: #C92F37 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.stButton > button[kind="primary"]:hover, button[kind="primary"]:hover {
+  background: #B92A31 !important;
+  border-color: #B92A31 !important;
+  color: #FFFFFF !important;
+}
+h1, h2, h3 { color: #fff !important; letter-spacing: -.5px; }
+[data-testid="stCaptionContainer"] { color: var(--vs-muted) !important; }
+/* FORMULÁRIOS — estrutura compacta e profissional */
+[data-testid="stForm"] {
+  background: #091820 !important;
+  border: 1px solid #263942 !important;
+  border-radius: 12px !important;
+  padding: 22px 24px 20px !important;
+  margin: 8px 0 18px !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.18) !important;
+}
+[data-testid="stForm"] label {
+  color: #E1E6E8 !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] button,
+[data-testid="stFormSubmitButton"] button,
+.stFormSubmitButton button {
+  min-height: 42px !important;
+  margin-top: 14px !important;
+  font-weight: 750 !important;
+  color: #FFFFFF !important;
+  background: #C92F37 !important;
+  border: 1px solid #C92F37 !important;
+  box-shadow: none !important;
+}
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] button:hover,
+[data-testid="stFormSubmitButton"] button:hover {
+  background: #B92A31 !important;
+  border-color: #B92A31 !important;
+  color: #FFFFFF !important;
+}
+input, textarea, [data-baseweb="select"] > div {
+  background: #07161D !important;
+  color: #F5F7F8 !important;
+  border-color: #2A3D45 !important;
+}
+input::placeholder, textarea::placeholder { color: #7F8D94 !important; opacity: 1 !important; }
+input:hover, textarea:hover, [data-baseweb="select"] > div:hover { border-color: #40545D !important; }
+input:focus, textarea:focus {
+  border-color: var(--vs-red) !important;
+  box-shadow: 0 0 0 1px var(--vs-red) !important;
+}
+[data-baseweb="select"] span { color: #F5F7F8 !important; }
+[data-baseweb="select"] svg { fill: #AAB7BE !important; }
+[data-baseweb="popover"] {
+  background: #081820 !important;
+  border: 1px solid #2A3D45 !important;
+}
+[data-baseweb="menu"] { background: #081820 !important; }
+[data-baseweb="menu"] [role="option"] { color: #E9EEF0 !important; }
+[data-baseweb="menu"] [role="option"]:hover { background: rgba(232,58,66,.12) !important; }
+.stTextInput label, .stSelectbox label, .stNumberInput label, .stDateInput label,
+.stTextArea label, .stMultiSelect label { color: #C9D1D5 !important; }
+[data-testid="stDataFrame"] {
+  border: 1px solid #263942 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+[data-baseweb="tab-list"] { border-bottom-color: var(--vs-border) !important; }
+[data-baseweb="tab"] { color: var(--vs-muted) !important; }
+[data-baseweb="tab"][aria-selected="true"] { color: #fff !important; border-bottom-color: var(--vs-red) !important; }
+[data-testid="stExpander"] { background: #07161D !important; border-color: #263942 !important; }
+[data-testid="stAlert"] { border-left-color: var(--vs-red) !important; }
+[data-testid="stProgressBar"] > div > div { background: var(--vs-red) !important; }
+[data-testid="stMarkdownContainer"] a { color: var(--vs-red-soft) !important; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+  color: #9BA8AE !important;
+  opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #9BA8AE !important; }
+[data-testid="stSidebar"] .stButton button[kind="secondary"] p { color: #D5DCE0 !important; }
+[data-testid="stSidebar"] .stButton button[kind="primary"] p {
+  color: #FFFFFF !important;
+  font-weight: 650 !important;
+}
+
+/* Layout dos formulários: evita aparência de elementos soltos */
+[data-testid="stForm"] > div {
+  gap: 10px !important;
+}
+[data-testid="stForm"] .stMarkdown p {
+  color: #AEB9BE !important;
+}
+[data-testid="stForm"] input,
+[data-testid="stForm"] textarea,
+[data-testid="stForm"] [data-baseweb="select"] > div {
+  min-height: 40px !important;
+}
+[data-testid="stForm"] .stButton {
+  margin-top: 2px !important;
+}
+/* Vermelho institucional mais sóbrio em estados */
+.vs-kicker { color: #D65A61 !important; }
+.vs-status { color: #D65A61 !important; border-color: rgba(201,47,55,.25) !important; background: rgba(201,47,55,.07) !important; }
+
+/* =========================================================
+   VS — PADRÃO ÚNICO DOS FORMULÁRIOS
+   ========================================================= */
+[data-testid="stForm"],
+.custom-form-container {
+  border-radius: 12px !important;
+}
+
+[data-testid="stForm"] label,
+.custom-form-container label p {
+  color: #E7EBED !important;
+  font-weight: 600 !important;
+}
+
+[data-testid="stForm"] input,
+[data-testid="stForm"] textarea,
+[data-testid="stForm"] [data-baseweb="select"] > div {
+  min-height: 42px !important;
+}
+
+[data-testid="stFormSubmitButton"] button,
+.custom-form-container button[kind="primary"] {
+  min-height: 44px !important;
+  border-radius: 8px !important;
+  background: #C92F37 !important;
+  border-color: #C92F37 !important;
+  color: #FFFFFF !important;
+  font-weight: 750 !important;
+  box-shadow: none !important;
+}
+
+[data-testid="stFormSubmitButton"] button:hover,
+.custom-form-container button[kind="primary"]:hover {
+  background: #B92A31 !important;
+  border-color: #B92A31 !important;
+  color: #FFFFFF !important;
+}
+
+.vs-form-section {
+  margin: 18px 0 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #203139;
+  color: #C9D1D5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.vs-form-note {
+  color: #9FAEB5;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   VS — KPIs: blocos por categoria, cores suaves
+   ========================================================= */
+div[data-testid="stMetric"] {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 13px !important;
+  padding: 17px 18px 18px !important;
+  min-height: 112px !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.16) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+div[data-testid="stMetric"]::before { display: none !important; }
+
+div[data-testid="stMetric"]:nth-child(1) {
+  background: linear-gradient(145deg, #102A38 0%, #0B202B 100%) !important;
+  border-color: #21485A !important;
+}
+div[data-testid="stMetric"]:nth-child(2) {
+  background: linear-gradient(145deg, #123229 0%, #0C251F 100%) !important;
+  border-color: #285448 !important;
+}
+div[data-testid="stMetric"]:nth-child(3) {
+  background: linear-gradient(145deg, #352B18 0%, #281F12 100%) !important;
+  border-color: #5A4827 !important;
+}
+div[data-testid="stMetric"]:nth-child(4) {
+  background: linear-gradient(145deg, #351E25 0%, #28171D 100%) !important;
+  border-color: #57313A !important;
+}
+div[data-testid="stMetric"]:nth-child(5) {
+  background: linear-gradient(145deg, #29233A 0%, #1E1A2C 100%) !important;
+  border-color: #443B60 !important;
+}
+div[data-testid="stMetric"]:nth-child(6) {
+  background: linear-gradient(145deg, #26302D 0%, #1C2422 100%) !important;
+  border-color: #3C4B46 !important;
+}
+div[data-testid="stMetricLabel"] {
+  color: #D9E0E3 !important;
+  font-weight: 650 !important;
+}
+div[data-testid="stMetricValue"] {
+  color: #FFFFFF !important;
+  font-weight: 850 !important;
+}
+div[data-testid="stMetricDelta"] {
+  color: #C3CDD1 !important;
+}
+
+/* =========================================================
+   VS. PONTO 0 — NOVA LINGUAGEM VISUAL PARA FORMULÁRIOS E TABELAS
+   ========================================================= */
+.vs-form-kicker {
+  margin-top: 2px;
+  color: #D65A61;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+.vs-form-heading {
+  margin-top: 3px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+.vs-form-help {
+  margin: 3px 0 18px;
+  color: #87979E;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.custom-form-container {
+  background: linear-gradient(145deg, rgba(10,23,30,.98), rgba(5,14,19,.98)) !important;
+  border: 1px solid #243842 !important;
+  border-radius: 14px !important;
+  padding: 24px 26px 22px !important;
+  box-shadow: 0 18px 45px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+
+.custom-form-container h2,
+.custom-form-container h3 {
+  color: #FFFFFF !important;
+  letter-spacing: -.6px !important;
+}
+
+.custom-form-container label p {
+  color: #BFC9CE !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+  margin-bottom: 6px !important;
+}
+
+.custom-form-container .stTextInput,
+.custom-form-container .stSelectbox,
+.custom-form-container .stNumberInput,
+.custom-form-container .stDateInput,
+.custom-form-container .stTextArea {
+  margin-bottom: 7px !important;
+}
+
+.custom-form-container input,
+.custom-form-container textarea,
+.custom-form-container [data-baseweb="select"] > div {
+  background: #08171E !important;
+  border: 1px solid #2B414A !important;
+  border-radius: 9px !important;
+  color: #F7F9FA !important;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease !important;
+}
+
+.custom-form-container input:hover,
+.custom-form-container textarea:hover,
+.custom-form-container [data-baseweb="select"] > div:hover {
+  background: #0A1B23 !important;
+  border-color: #405761 !important;
+}
+
+.custom-form-container input:focus,
+.custom-form-container textarea:focus {
+  border-color: #C92F37 !important;
+  box-shadow: 0 0 0 2px rgba(201,47,55,.14) !important;
+}
+
+.custom-form-container .stCheckbox label {
+  background: rgba(255,255,255,.025) !important;
+  border: 1px solid #263B44 !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+}
+
+.custom-form-container hr {
+  border-color: #23363E !important;
+  margin: 16px 0 !important;
+}
+
+.custom-form-container .stButton > button {
+  min-height: 44px !important;
+  border-radius: 9px !important;
+  font-weight: 750 !important;
+  letter-spacing: .01em !important;
+}
+
+/* Área externa das tabelas */
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+  border: 1px solid #263A43 !important;
+  border-radius: 12px !important;
+  background: #07151B !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18) !important;
+  overflow: hidden !important;
+}
+
+/* Streamlit cria uma área própria para o grid; este acabamento evita
+   a sensação de "planilha crua" mesmo quando o grid interno é isolado. */
+[data-testid="stDataFrame"] > div,
+[data-testid="stDataEditor"] > div {
+  background: #07151B !important;
+}
+
+/* Controles logo acima de tabelas */
+[data-testid="stDataFrame"] + div,
+[data-testid="stDataEditor"] + div {
+  color: #9EABB1 !important;
+}
+
+/* Cabeçalhos/seções usados antes de tabelas */
+.vs-table-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #22353D;
+}
+
+.vs-table-title strong {
+  color: #F5F7F8;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.vs-table-title span {
+  color: #89979E;
+  font-size: 12px;
+}
+
+/* Filtros com aparência de barra de pesquisa */
+.vs-filter-bar {
+  background: rgba(255,255,255,.018);
+  border: 1px solid #1F333B;
+  border-radius: 11px;
+  padding: 12px 14px 4px;
+  margin: 8px 0 14px;
+}
+
+/* Tabelas HTML internas do projeto */
+.vs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid #263A43;
+  border-radius: 11px;
+  background: #08171E;
+  color: #E9EEF0;
+}
+
+.vs-table th {
+  background: #0D2028;
+  color: #AEBBC1;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 11px 13px;
+  border-bottom: 1px solid #263A43;
+  text-align: left;
+}
+
+.vs-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #182B33;
+  color: #DCE3E6;
+  font-size: 13px;
+}
+
+.vs-table tr:last-child td { border-bottom: 0; }
+.vs-table tr:hover td { background: rgba(255,255,255,.025); }
+
+/* Menos "planilha", mais produto: textos auxiliares */
+[data-testid="stDataFrame"] [data-testid="stCaptionContainer"],
+[data-testid="stDataEditor"] [data-testid="stCaptionContainer"] {
+  color: #7F8D94 !important;
+}
