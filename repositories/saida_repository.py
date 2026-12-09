@@ -58,11 +58,34 @@ def salvar_no_banco(Patrimonio, Descricao, Qtd, Motivo, Status_Equipamento, Tipo
 
 
 def atualizar_linha_banco(id_registro, coluna, novo_valor):
+    colunas_permitidas = {
+        "Motivo",
+        "Status_Equipamento",
+        "Chamado",
+        "Tecnico",
+        "Data",
+        "Observacao",
+        "Baixa_Senior",
+    }
+
+    if coluna not in colunas_permitidas:
+        raise ValueError(f"Campo não permitido para edição: {coluna}")
+
     conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute(f'UPDATE saida SET {coluna} = ? WHERE id = ?', (novo_valor, id_registro))
-    conn.commit()
-    conn.close()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            f"UPDATE saida SET {coluna} = ? WHERE id = ?",
+            (novo_valor, id_registro),
+        )
+        if cursor.rowcount == 0:
+            raise ValueError(f"Movimentação não encontrada: {id_registro}")
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 

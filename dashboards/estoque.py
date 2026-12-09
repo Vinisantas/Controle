@@ -493,7 +493,7 @@ def render_estoque():
     # =====================================================
     # PROCESSAMENTO E EXIBIÇÃO DO DASHBOARD
     # =====================================================
-    st.markdown("# 📊 Dashboard Integrado - TI | Estoque")
+    st.markdown("# 📊 RETORNO DE EQUIPAMENTO E SOLICITAÇÃO - TI | Estoque")
     st.caption(f"🕐 Última atualização local: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}")
 
     # Carregar dados usando funções resilientes com fallback

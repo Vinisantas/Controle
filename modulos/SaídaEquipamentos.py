@@ -287,8 +287,11 @@ def render_formulario_saida():
 
         with c_op3:
 
-            Data = date.today()
-            st.caption(f"📅 Data automática: {Data.strftime('%d/%m/%Y')}")
+            Data = st.date_input(
+                "Data da Saída 📅",
+                value=date.today(),
+                format="DD/MM/YYYY",
+            )
 
         # =====================================================
         # OBSERVAÇÕES
@@ -421,7 +424,46 @@ def render_historico_saidas(df_banco):
             # ⚡ REORDENAÇÃO FÍSICA DAS COLUNAS: Move 'Baixa_Senior' para a primeira posição
             outras_colunas = [col for col in df_filtrado.columns if col != 'Baixa_Senior']
             df_filtrado = df_filtrado[['Baixa_Senior'] + outras_colunas]
+                        # Exclusão segura de uma saída específica
+            st.markdown("#### 🗑️ Excluir saída incorreta")
 
+            opcoes_exclusao = {
+                int(row["id"]): (
+                    f'ID {int(row["id"])} | '
+                    f'{row["Patrimonio"]} | '
+                    f'{row["Destinatario"]} | '
+                    f'{row["Data"].strftime("%d/%m/%Y") if pd.notna(row["Data"]) else "Sem data"}'
+                )
+                for _, row in df_filtrado.iterrows()
+            }
+
+            id_excluir = st.selectbox(
+                "Selecione exatamente a saída que deseja excluir",
+                options=list(opcoes_exclusao.keys()),
+                format_func=lambda x: opcoes_exclusao[x],
+                key="saida_selecionada_exclusao",
+            )
+
+            confirmar_exclusao = st.checkbox(
+                "Confirmo que selecionei a saída errada que desejo remover",
+                key="confirmar_exclusao_saida",
+            )
+
+            if st.button(
+                "🗑️ Excluir saída selecionada",
+                type="secondary",
+                disabled=not confirmar_exclusao,
+                key="botao_excluir_saida",
+            ):
+                try:
+                    saida_repository.excluir_do_banco(id_excluir)
+                    st.session_state.pop("editor_saidas_v2", None)
+                    st.success("Saída excluída com sucesso!")
+                    st.rerun()
+                except sqlite3.Error as erro:
+                    st.error(f"Não foi possível excluir a saída: {erro}")
+
+            st.divider()
             # Botão Exportar Excel fica logo acima da tabela alinhado à direita
             col_vazia, col_btn_exportar = st.columns([4, 1])
             with col_btn_exportar:
@@ -440,7 +482,18 @@ def render_historico_saidas(df_banco):
                 hide_index=True,
                 use_container_width=True,
                 num_rows="fixed",
-                disabled=[col for col in df_filtrado.columns if col != "Baixa_Senior"],
+                disabled=[
+                    col for col in df_filtrado.columns
+                    if col not in {
+                        "Motivo",
+                        "Status_Equipamento",
+                        "Chamado",
+                        "Tecnico",
+                        "Data",
+                        "Observacao",
+                        "Baixa_Senior",
+                    }
+                ],
                 height=450, 
                 column_config={
                     "id": None, 
@@ -461,8 +514,8 @@ def render_historico_saidas(df_banco):
             )
             
             # Processando Edições na Tabela
-            if "editor_saidas" in st.session_state:
-                mudancas = st.session_state["editor_saidas"]
+            if "editor_saidas_v2" in st.session_state:
+                mudancas = st.session_state["editor_saidas_v2"]
                 
                 if mudancas["edited_rows"]:
                     for index_linha, colunas_alteradas in mudancas["edited_rows"].items():
